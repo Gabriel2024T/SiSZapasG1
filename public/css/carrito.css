@@ -1,0 +1,597 @@
+/* =========================================================
+   CARRITO, PEDIDOS Y COMPROBANTES
+   (/carrito, /mis-pedidos y /comprobante/{id})
+   ========================================================= */
+
+/* Carrito de compras */
+.cart-alert-success {
+    border-radius: 12px;
+    border: 1px solid #86efac;
+    background: #f0fdf4;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.cart-alert-success-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #15803d;
+    margin-bottom: 4px;
+}
+
+.cart-alert-error {
+    border-radius: 10px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.cart-list {
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #ffffff;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    background: var(--fondo-suave);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cart-item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.cart-item-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cart-item-meta {
+    font-size: 13px;
+    color: var(--gris);
+    margin: 2px 0;
+}
+
+.cart-item-unit {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cart-qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-qty-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    background: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cart-qty-btn:hover:not(:disabled) {
+    border-color: var(--negro);
+}
+
+.cart-qty-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cart-qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.cart-item-subtotal {
+    min-width: 110px;
+    text-align: right;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.btn-danger-sm {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger-sm:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.cart-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cart-clear-link {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--gris);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cart-total {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.checkout-card {
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 28px;
+    margin-top: 12px;
+}
+
+.checkout-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.checkout-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* Selector de comprobante (Boleta / Factura) */
+.comprobante-section {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.comprobante-section-title {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.comprobante-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.comprobante-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--fondo-suave);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.comprobante-option input {
+    margin-top: 3px;
+    accent-color: var(--negro);
+    cursor: pointer;
+}
+
+.comprobante-option strong {
+    display: block;
+    font-size: 14px;
+    color: var(--negro);
+}
+
+.comprobante-option small {
+    display: block;
+    font-size: 12px;
+    color: var(--gris);
+    margin-top: 2px;
+}
+
+.comprobante-option.active {
+    background: #ffffff;
+    border-color: var(--negro);
+    box-shadow: 0 0 0 1px var(--negro);
+}
+
+.comprobante-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Mis pedidos (/mis-pedidos) */
+.orders-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.orders-list {
+    display: grid;
+    gap: 20px;
+}
+
+.order-card {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.order-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.order-code {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.order-date {
+    font-size: 13px;
+    color: var(--gris);
+    margin-top: 2px;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.order-status-pendiente { background: #fef3c7; color: #92400e; }
+.order-status-pagado { background: #dbeafe; color: #1e40af; }
+.order-status-entregado { background: #dcfce7; color: #166534; }
+.order-status-cancelado { background: #fee2e2; color: #991b1b; }
+
+.order-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 16px 0;
+    font-size: 14px;
+    color: var(--gris);
+    border-bottom: 1px solid var(--borde);
+}
+
+.order-meta strong {
+    color: var(--negro);
+    font-weight: 600;
+}
+
+.order-items {
+    display: grid;
+    gap: 10px;
+    padding: 16px 0;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.order-item-sub {
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.order-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.order-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+}
+
+.order-receipt-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Página comprobante (/comprobante/{id}) */
+.receipt-top-actions,
+.receipt-bottom-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ticket-print-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ticket-format-select {
+    padding: 11px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    background: #ffffff;
+    color: var(--negro);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.receipt-sheet {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 12px 35px rgba(20, 20, 20, 0.05);
+}
+
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--negro);
+    margin-bottom: 24px;
+}
+
+.receipt-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.receipt-logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--negro);
+    color: var(--lima);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.receipt-brand-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+}
+
+.receipt-brand-name span {
+    color: var(--lima);
+    text-shadow: 0 0 1px var(--negro);
+}
+
+.receipt-brand-sub {
+    font-size: 12px;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+.receipt-doc-box {
+    border: 1.5px solid var(--negro);
+    border-radius: 12px;
+    background: var(--fondo-suave);
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 220px;
+}
+
+.receipt-doc-type {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--negro);
+}
+
+.receipt-doc-number {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 4px 0;
+}
+
+.receipt-doc-order {
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.receipt-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.receipt-info-block {
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.receipt-block-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gris);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    padding: 4px 0;
+    color: var(--gris);
+}
+
+.receipt-row strong {
+    color: var(--negro);
+    text-align: right;
+}
+
+.receipt-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.receipt-table th {
+    background: var(--negro);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.receipt-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.receipt-table .text-center { text-align: center; }
+.receipt-table .text-right { text-align: right; }
+
+.receipt-totals {
+    max-width: 320px;
+    margin-left: auto;
+    margin-bottom: 24px;
+}
+
+.receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.receipt-total-final {
+    border-top: 2px solid var(--negro);
+    margin-top: 6px;
+    padding-top: 12px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.receipt-disclaimer {
+    font-size: 12px;
+    color: var(--gris);
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+    .comprobante-options,
+    .receipt-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-sheet {
+        padding: 22px 18px;
+    }
+}

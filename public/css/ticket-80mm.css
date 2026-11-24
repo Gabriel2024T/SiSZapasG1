@@ -1,0 +1,59 @@
+/* =========================================================
+   FORMATO TÉRMICO 80 MM
+   ========================================================= */
+@page {
+    size: 80mm auto;
+    margin: 0;
+}
+
+.ticket-paper {
+    width: 80mm;
+    max-width: 80mm;
+    padding: 4mm 4mm 6mm;
+    font-size: 11.5px;
+}
+
+.ticket-logo-svg {
+    width: 28px;
+    height: 28px;
+}
+
+.ticket-brand-name {
+    font-size: 17px;
+}
+
+.ticket-brand-sub {
+    font-size: 10.5px;
+}
+
+.ticket-doc-type {
+    font-size: 12px;
+}
+
+.ticket-doc-number {
+    font-size: 14px;
+}
+
+.ticket-section-title {
+    font-size: 11px;
+}
+
+.ticket-total-final td {
+    font-size: 14px;
+}
+
+.ticket-thanks {
+    font-size: 11.5px;
+}
+
+.ticket-note {
+    font-size: 9.5px;
+}
+
+@media print {
+    .ticket-paper {
+        width: 72mm;
+        max-width: 72mm;
+        padding: 2mm 2mm 4mm;
+    }
+}

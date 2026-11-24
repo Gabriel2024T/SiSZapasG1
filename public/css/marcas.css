@@ -1,0 +1,176 @@
+/* =========================================================
+   MARCAS — Carrusel del inicio y página /tienda/marcas
+   ========================================================= */
+.seccion-marcas {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.brand-card {
+    flex: 0 0 calc((100% - 48px) / 4);
+    min-width: 220px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 20px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.brand-card:hover {
+    background: var(--negro);
+    border-color: var(--negro);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.brand-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.brand-card-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+    padding: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--borde);
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+}
+
+.brand-card:hover .brand-card-logo {
+    border-color: transparent;
+}
+
+.brand-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.brand-card:hover .brand-meta {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Página Nuestras marcas (/tienda/marcas) */
+.brands-overview {
+    padding-bottom: 24px;
+}
+
+.brand-showcase-card {
+    flex: 0 0 calc((100% - 48px) / 4);
+    min-width: 220px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 20px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.brand-showcase-card:hover {
+    border-color: var(--negro);
+    transform: translateY(-2px);
+}
+
+.brand-showcase-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-index {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gris);
+}
+
+.brand-count-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--lima);
+    color: var(--negro);
+}
+
+.brand-showcase-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.brand-title-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo-img {
+    width: 34px;
+    height: 26px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+
+.brand-logo-lg {
+    width: 44px;
+    height: 32px;
+}
+
+.brand-showcase-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.brand-jump-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gris);
+    text-decoration: underline;
+}
+
+.brand-jump-link:hover {
+    color: var(--negro);
+}
+
+.brand-products-section {
+    padding: 48px 0;
+    border-top: 1px solid var(--borde);
+}
+
+@media (max-width: 1024px) {
+    .brand-card,
+    .brand-showcase-card {
+        flex: 0 0 calc((100% - 32px) / 3);
+        min-width: 210px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-card,
+    .brand-showcase-card {
+        flex: 0 0 78%;
+        min-width: 210px;
+    }
+}

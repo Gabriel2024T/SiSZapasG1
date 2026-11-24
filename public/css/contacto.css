@@ -1,0 +1,167 @@
+/* =========================================================
+   CONTACTO — Formulario, canales de atención y FAQ (/contacto)
+   ========================================================= */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.contact-form-card {
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+.contact-card-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+}
+
+.contact-card-subtitle {
+    font-size: 14px;
+    color: var(--gris);
+    margin-bottom: 24px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    padding: 26px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-card-dark {
+    background: var(--negro);
+    color: #ffffff;
+    border-color: var(--negro);
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.info-card-dark h3 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.info-card-dark p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 6px;
+}
+
+.info-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.info-row i {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.info-row h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.info-row p,
+.info-row a {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.info-row a:hover {
+    color: var(--negro);
+    text-decoration: underline;
+}
+
+/* Preguntas frecuentes */
+.faq-section {
+    padding: 64px 0 80px;
+    background: var(--fondo-suave);
+    border-top: 1px solid var(--borde);
+}
+
+.faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.faq-item {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 20px 22px;
+}
+
+.faq-item summary {
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+}
+
+.faq-item p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--gris);
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .contact-layout,
+    .faq-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-form-card {
+        padding: 22px;
+    }
+}
